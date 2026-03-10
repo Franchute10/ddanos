@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>DDAMOS - Simulación Médica de Alto Nivel</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1d4b9f",
+                        "accent": "#f97316", // Color naranja para botones de acción (convierte más)
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#121720",
+                    },
+                    fontFamily: { "display": ["Inter", "sans-serif"] },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+
+<div class="bg-accent text-white text-center py-2 text-sm font-bold">
+    🚀 ¡Últimas vacantes! Taller de Hemorragia Postparto - Lima, 25 de Marzo. <a href="#registro" class="underline ml-2">Asegura tu cupo aquí</a>
+</div>
+
+<nav class="sticky top-0 z-50 flex items-center bg-white/90 dark:bg-background-dark/90 backdrop-blur-md p-4 border-b border-primary/10 justify-between">
+    <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-3xl text-primary font-bold">clinical_notes</span>
+        <h2 class="text-slate-900 dark:text-white text-xl font-black tracking-tighter">DDAMOS</h2>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider">
+        <a class="hover:text-primary transition-colors" href="#cursos">Cursos</a>
+        <a class="hover:text-primary transition-colors" href="#metodologia">Metodología</a>
+        <a class="hover:text-primary transition-colors" href="#contacto">Contacto</a>
+    </div>
+    <div class="flex items-center gap-4">
+        <button onclick="document.getElementById('registro').scrollIntoView({behavior: 'smooth'})" class="bg-primary text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg hover:bg-primary/90 transition-all">
+            Inscribirse
+        </button>
+    </div>
+</nav>
+
+<header class="relative overflow-hidden bg-primary py-24 lg:py-32">
+    <div class="absolute inset-0 opacity-25">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent"></div>
+        <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover" alt="Simulación Médica">
+    </div>
+    <div class="container mx-auto px-4 relative z-10">
+        <div class="max-w-3xl">
+            <h1 class="text-white text-5xl md:text-7xl font-black leading-tight mb-6">
+                Domina la crisis antes de que suceda.
+            </h1>
+            <p class="text-white/90 text-xl md:text-2xl font-light mb-10 leading-relaxed">
+                Simulación médica de élite en Lima para <strong>Anestesiólogos y Obstetras</strong>. Entrena en escenarios de riesgo cero con tecnología de alta fidelidad.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button onclick="document.getElementById('registro').scrollIntoView({behavior: 'smooth'})" class="bg-accent text-white px-10 py-5 rounded-xl text-lg font-black shadow-2xl hover:scale-105 transition-transform flex items-center justify-center gap-2">
+                    RESERVAR MI VACANTE
+                    <span class="material-symbols-outlined">bolt</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section id="registro" class="py-20 bg-white dark:bg-slate-900">
+    <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto bg-background-light dark:bg-slate-800 rounded-3xl p-8 md:p-12 shadow-2xl border border-primary/10">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-black mb-4">Formulario de Inscripción</h2>
+                <p class="text-slate-500">Completa tus datos y un asesor académico te contactará en menos de 24 horas.</p>
+            </div>
+            
+            <form id="admissionForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label class="text-sm font-bold uppercase tracking-wider text-slate-500">Nombre Completo</label>
+                    <input type="text" name="nombre" required class="w-full rounded-xl border-slate-200 focus:ring-primary focus:border-primary px-4 py-3">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-bold uppercase tracking-wider text-slate-500">DNI / Carné Extranjería</label>
+                    <input type="text" name="dni" required class="w-full rounded-xl border-slate-200 focus:ring-primary focus:border-primary px-4 py-3">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-bold uppercase tracking-wider text-slate-500">WhatsApp</label>
+                    <input type="tel" name="whatsapp" required placeholder="+51" class="w-full rounded-xl border-slate-200 focus:ring-primary focus:border-primary px-4 py-3">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-bold uppercase tracking-wider text-slate-500">Especialidad</label>
+                    <select name="especialidad" class="w-full rounded-xl border-slate-200 focus:ring-primary focus:border-primary px-4 py-3">
+                        <option>Anestesiología</option>
+                        <option>Ginecobstetricia</option>
+                        <option>Medicina General</option>
+                        <option>Otros</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2 space-y-2">
+                    <label class="text-sm font-bold uppercase tracking-wider text-slate-500">Taller de Interés</label>
+                    <select name="curso" class="w-full rounded-xl border-slate-200 focus:ring-primary focus:border-primary px-4 py-3">
+                        <option>Analgesia de Parto</option>
+                        <option>Hemorragia Postparto</option>
+                        <option>Reanimación Neonatal</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2 mt-4">
+                    <button type="submit" id="submitBtn" class="w-full bg-primary text-white py-4 rounded-xl font-black text-xl hover:bg-primary/90 transition-all">
+                        ENVIAR SOLICITUD DE CUPO
+                    </button>
+                </div>
+            </form>
+            <div id="successMessage" class="hidden mt-6 p-4 bg-green-100 text-green-700 rounded-xl text-center font-bold">
+                ¡Solicitud enviada! En breve nos comunicaremos contigo.
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxDfGhFJXHmenUf5zfcmtjtxbP-BdSJloXJWOTGIhLSzln1gmFo58GurBThEtEiycPa/exec'; // <--- PEGAR AQUÍ
+    const form = document.getElementById('admissionForm');
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('successMessage');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.innerText = 'Enviando...';
+        
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                btn.classList.add('hidden');
+                msg.classList.remove('hidden');
+                form.reset();
+            })
+            .catch(error => console.error('Error!', error.message));
+    });
+</script>
+
+</body>
+</html>
